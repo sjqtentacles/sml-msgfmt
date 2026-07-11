@@ -79,6 +79,30 @@ MsgFmt.plural 9 "1 file" "N files" "a few files"   (* "N files"     *)
   substitution, gender, or message catalog. You supply already-formatted
   strings.
 
+## Example
+
+`make example` builds and runs [`examples/demo.sml`](examples/demo.sml), which
+runs `selectByName` over representative counts for the English, French, and
+Slavic rules, then shows `cardinal` picking a pre-rendered form and the
+legacy `plural` helper (output is byte-identical under MLton and Poly/ML):
+
+```
+selectByName over counts [0,1,2,3,5,11]:
+  English: 0=other 1=one 2=other 3=other 5=other 11=other
+  French: 0=one 1=one 2=other 3=other 5=other 11=other
+  Slavic: 0=many 1=one 2=few 3=few 5=many 11=many
+
+cardinal with pre-rendered forms (Slavic rule):
+  1 -> one item
+  2 -> a few items
+  5 -> many items
+
+legacy plural helper plural(n, one, other, few):
+  plural 1 -> one
+  plural 2 -> few
+  plural 5 -> other
+```
+
 ## Installing with smlpkg
 
 ```sh

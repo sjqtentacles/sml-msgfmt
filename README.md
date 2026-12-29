@@ -27,6 +27,10 @@ val plural : int -> string -> string -> string -> string
 
 ### Rules
 
+As in CLDR, `n` is the absolute value of the count: `~1` selects like `1`.
+`Slavic` is the Polish rule; it does not fit Russian or Ukrainian, where 21,
+31, 101, ... are `one`.
+
 | rule       | categories                                                                    |
 |------------|-------------------------------------------------------------------------------|
 | `English`  | `one` (n = 1), `other`                                                         |

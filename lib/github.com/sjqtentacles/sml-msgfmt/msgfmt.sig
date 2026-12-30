@@ -3,11 +3,13 @@ sig
   (* CLDR cardinal plural categories. Not every language uses all six. *)
   datatype category = Zero | One | Two | Few | Many | Other
 
-  (* A locale's cardinal plural rule: maps a count to its category. *)
+  (* A locale's cardinal plural rule: maps a count to its category. As in CLDR,
+     n is the absolute value of the count, so ~1 is treated like 1. *)
   datatype rule =
       English    (* one: n = 1; other: everything else                         *)
     | French     (* one: n = 0 or 1; other: otherwise                          *)
-    | Slavic     (* Polish-style one/few/many (e.g. pl, ru approx.)            *)
+    | Slavic     (* the Polish rule, one/few/many. Not Russian or Ukrainian:
+                    there 21, 31, ... are `one`, here they are `many`          *)
     | Other'     (* the trivial rule: every count is `Other`                   *)
 
   (* `select r n` is the CLDR category that count `n` falls into under rule `r`. *)

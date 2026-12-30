@@ -6,14 +6,17 @@ struct
 
   exception NoOther
 
-  fun select English n = if n = 1 then One else Other
-    | select French n = if n = 0 orelse n = 1 then One else Other
+  (* The CLDR operand n is the absolute value of the count. Magnitudes are
+     taken after `rem`: `Int.abs` overflows on the most negative int. *)
+  fun isOne n = n = 1 orelse n = ~1
+
+  fun select English n = if isOne n then One else Other
+    | select French n = if n = 0 orelse isOne n then One else Other
     | select Slavic n =
-        let val a = Int.abs n
-            val m10 = a mod 10
-            val m100 = a mod 100
+        let val m10 = Int.abs (Int.rem (n, 10))
+            val m100 = Int.abs (Int.rem (n, 100))
         in
-          if a = 1 then One
+          if isOne n then One
           else if (m10 >= 2 andalso m10 <= 4)
                   andalso not (m100 >= 12 andalso m100 <= 14)
           then Few
